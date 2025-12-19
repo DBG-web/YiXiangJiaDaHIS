@@ -1,0 +1,22 @@
+CREATE FUNCTION `pinyin`(P_NAME VARCHAR(255)) RETURNS varchar(255) CHARSET utf8
+DETERMINISTIC
+BEGIN
+    DECLARE V_COMPARE VARCHAR(255);
+    DECLARE V_RETURN VARCHAR(255);
+    DECLARE I INT;
+    SET I = 1;
+    SET V_RETURN = '';
+	#循环截取字符
+    while I < LENGTH(P_NAME) do
+        SET V_COMPARE = SUBSTR(P_NAME, I, 1);
+        IF (V_COMPARE != '') THEN
+		    #字符串拼接
+            SET V_RETURN = CONCAT(V_RETURN, to_frist_pinyin(V_COMPARE));
+        END IF;
+        SET I = I + 1;
+    end while;
+    IF (ISNULL(V_RETURN) or V_RETURN = '') THEN
+        SET V_RETURN = P_NAME;
+    END IF;
+    RETURN V_RETURN;
+END
